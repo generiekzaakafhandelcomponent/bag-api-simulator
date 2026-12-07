@@ -61,6 +61,38 @@ curl "http://localhost:5020/haalcentraal/api/bag/v1/adressen?postcode=1017DK&hui
    ```
 ---
 
+## 🧪 Test addresses
+
+### 's-Hertogenbosch (gemeentecode 0796)
+
+These are **real BAG addresses** (looked up in the public BAG via the PDOK Locatieserver). They match the
+'s-Hertogenbosch scenarios in the bewoning mock (`ghcr.io/generiekzaakafhandelcomponent/bewoning-mock-simulator`), so
+the `adresseerbaarObjectIdentificatie` (AOI) returned here can be passed on to the bewoning mock end-to-end. The
+persons living there in the bewoning mock are fictitious.
+
+| Scenario | Address | postcode | huisnummer | AOI |
+|---|---|---|---|---|
+| A: normal address, 2 residents | Hinthamerstraat 67 | `5211MG` | 67 | `0796010001041621` |
+| B: veel-bewoners address | Onderwijsboulevard 215 | `5223DE` | 215 | `0796010000313787` |
+| C: address in BAG, no residents | Markt 1 | `5211JV` | 1 | `0796010000330577` |
+| D: single person | Orthenstraat 144 | `5211SZ` | 144 | `0796010000340391` |
+| E: family with 2 children | Graafseweg 76 | `5213AL` | 76 | `0796010000335885` |
+| F: address with huisletter | Vughterstraat 207B | `5211GC` | 207 (huisletter `B`) | `0796010000284349` |
+| G: huisletter + toevoeging, Rosmalen | Hoff van Hollantlaan 6A-1 | `5243SR` | 6 (huisletter `A`, toevoeging `1`) | `0796010001025275` |
+| H: resident moved in after peildatum | Rompertdreef 12 | `5233EK` | 12 | `0796010000351699` |
+| I: second veel-bewoners address | Rompertdreef 20 | `5233EK` | 20 | `0796010000351715` |
+| J: resident with geheimhouding | Dorpsstraat 46, Rosmalen | `5241ED` | 46 | `0796010000287433` |
+
+G and J are in woonplaats Rosmalen (`woonplaatsIdentificatie` `1596`), part of gemeente 's-Hertogenbosch; the others
+are in woonplaats 's-Hertogenbosch (`1595`). For F and G only the exact address is in the fixtures: a different
+huisletter or toevoeging returns 404.
+
+```bash
+curl "http://localhost:5020/haalcentraal/api/bag/v1/adressen?postcode=5211MG&huisnummer=67"
+```
+
+---
+
 ## 📂 Project Structure (key components)
 
 * 	`AddressController.kt` – REST endpoint logic
